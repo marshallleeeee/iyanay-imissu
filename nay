@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>...
+<body>
+  <div class="bg-layer"> ... animated blobs, dotted grid, curved svg lines
+  <div class="stage">
+     <div class="card" id="card">
+        <div class="card-inner">
+          <form class="auth" id="authForm">
+            <p class="top-label">psst. over here!</p>
+            <h1 class="title">who are you?</h1>
+            <p class="subtitle">let’s see if you know your way around here.</p>
+            <label class="field-label" for="password">password, please!</label>
+            <div class="field-wrap">
+               <input id="password" type="password" placeholder="go on, take a guess" autocomplete="off" spellcheck="false">
+               <button type="button" class="toggle" aria-label="show password"> eye svg </button>
+            </div>
+            <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+            <button class="submit" type="submit">let’s gooo</button>
+            <details/hint: button "need a clue?" toggles "someone i happen to adore."
+          </form>
+          <div class="success" id="success" hidden>
+             <h2>THERE SHE IS!!! YOU MADE ITTT!</h2>
+             <p>come on, i’ve got something to show you.</p>
+             <a class="continue" href="./page-2.html">show me!</a>
+          </div>
+        </div>
+     </div>
+     <p class="microcopy">this way, pretty.</p>  -- floating
+     <footer>be nice. i tried :p</footer>
+  </div>
+</body>
+.card-inner { position: relative; }
+.auth { transition: opacity .5s, transform .5s, filter .5s; }
+.card.is-success .auth { opacity:0; transform: translateY(-10px) scale(.96); pointer-events:none; position:absolute; inset:0; }
+.card-inner { display: grid; }
+.card-inner > * { grid-area: 1 / 1; }
+body { display:flex; flex-direction:column; align-items:center; justify-content:center; gap; min-height:100dvh; padding: 24px 16px; }
+.page { min-height:100dvh; display:grid; grid-template-rows: 1fr auto; }
+.main { display:grid; place-items:center; padding: 32px 18px 8px; position:relative;}
+.footer { padding-bottom: max(18px, env(safe-area-inset-bottom)); text-align:center; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F4B3CC" />
+<title>who are you?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">  -- or inline
+/* ---------- tokens ---------- */
+:root{
+  --pink:#F4B3CC;
+  --pink-soft:#F9D6E3;
+  --pink-pale:#FCE8F0;
+  --white:#FFFAFC;
+  --accent:#E98DB1;
+  --deep:#A64E75;
+  --deep-ink:#8E3F63;
+  --shadow: 0 28px 60px -28px rgba(166,78,117,.45);
+
+  --mx: 0;
+  --my: 0;
+
+  --ease-out: cubic-bezier(.22,.68,0,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+}
+body{
+  min-height:100dvh;
+  background:
+     radial-gradient(1200px 800px at 12% 8%, #FCE8F0 0%, transparent 55%),
+     radial-gradient(900px 700px at 88% 92%, #F9D6E3 0%, transparent 60%),
+     linear-gradient(160deg, #F7BFD5 0%, #F4B3CC 45%, #F0A7C4 100%);
+  color: var(--deep);
+  font-family: 'Quicksand', ui-sans-serif, system-ui, ...;
+  overflow-x: hidden;
+}
+<div class="floaties" aria-hidden="true">
+  <span class="qmark" style="--x:8%;--y:18%;--s:1.6rem;--r:-14deg;--d:0s">?</span>
+  ...
+</div>
+@keyframes bob { 0%,100%{ translate: 0 0;} 50%{ translate: 0 -14px;} }
+<div class="hint">
+  <button type="button" class="hint-toggle" id="hintToggle" aria-expanded="false" aria-controls="hintText">
+    need a clue?
+  </button>
+  <p class="hint-text" id="hintText" hidden>someone i happen to adore.</p>
+</div>
+const PASSWORD = 'naykisya';
+const messages = ['oopsie, that’s not it.', 'nope, not this time.', 'at this point, just ask me TwT'];
+let attempts = 0;
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (solved) return;
+  const value = input.value.trim().toLowerCase();
+  if (value === PASSWORD) { celebrate(); }
+  else { fail(); }
+});
+toggle.addEventListener('click', () => {
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  toggle.setAttribute('aria-pressed', String(show));
+  toggle.setAttribute('aria-label', show ? 'hide password' : 'show password');
+  // swap icon
+});
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = window.matchMedia('(pointer: fine)').matches;
+if (!reduce && fine) { ... mousemove → set --mx/--my on documentElement with rAF }
+function burst(){
+  const rect = card.getBoundingClientRect();
+  for (let i=0;i<18;i++){
+    const s = document.createElement('span');
+    s.className = 'burst-spark';
+    const angle = Math.random()*Math.PI*2;
+    const dist = 90 + Math.random()*160;
+    s.style.setProperty('--tx', `${Math.cos(angle)*dist}px`);
+    s.style.setProperty('--ty', `${Math.sin(angle)*dist}px`);
+    s.style.setProperty('--rot', `${Math.random()*360}deg`);
+    s.style.setProperty('--delay', `${Math.random()*0.12}s`);
+    s.style.setProperty('--size', `${5+Math.random()*7}px`);
+    burstLayer.appendChild(s);
+    setTimeout(()=>s.remove(), 1600);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+}
+@keyframes rise {
+  from { opacity:0; transform: translateY(16px); }
+  to { opacity:1; transform: translateY(0); }
+}
+<svg class="squiggle" viewBox="0 0 200 12" ...><path d="M2 8 C 40 0, 60 12, 100 6 S 170 0, 198 8" .../></svg>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4B3CC" />
+  <meta name="description" content="a little corner of the internet, just for you." />
+  <title>who are you?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- background decor -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-aurora bg-aurora--a"></div>
+    <div class="bg-aurora bg-aurora--b"></div>
+    <div class="bg-dots"></div>
+    <svg class="bg-lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <path class="line line--1" d="M-40 220 C 260 120, 420 380, 760 300 S 1240 120, 1500 260" />
+      <path class="line line--2" d="M-40 700 C 240 780, 460 560, 780 660 S 1240 820, 1500 700" />
+    </svg>
+  </div>
+
+  <div class="floaties" aria-hidden="true">
+    <span class="qmark" style="--x:7%;--y:16%;--s:2.6rem;--r:-12deg;--d:-1s;--p:1.4">?</span>
+    ...
+  </div>
+  ...
+  *,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: "Quicksand", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--deep);
+  background: #F4B3CC;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.page {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 24px 16px max(16px, env(safe-area-inset-bottom));
+}
+.main { position: relative; display: grid; place-items: center; }
+.card {
+  position: relative;
+  width: min(94vw, 470px);
+  background: linear-gradient(178deg, #FFFAFC 0%, #FFF3F8 100%);
+  border-radius: 30px;
+  padding: clamp(26px, 6.4vw, 42px) clamp(22px, 5.6vw, 38px);
+  box-shadow:
+     0 1px 0 rgba(255,255,255,.9) inset,
+     0 30px 60px -30px rgba(166,78,117,.55),
+     0 8px 24px -14px rgba(166,78,117,.35);
+  transform: rotate(-.6deg);
+  animation: card-in .9s var(--ease-out) both;
+}
+.card::before{
+  content:"";
+  position:absolute; inset:-1px; border-radius:inherit;
+  background:
+    radial-gradient(120px 120px at 88% 2%, rgba(249,214,227,.9), transparent 70%),
+    radial-gradient(160px 160px at 0% 100%, rgba(252,232,240,.9), transparent 70%);
+  pointer-events:none;
+}
+.card-inner{ display:grid; }
+.card-inner > *{ grid-area: 1 / 1; }
+.auth{ display:flex; flex-direction: column; transition: opacity .45s var(--ease-out), transform .45s var(--ease-out), filter .45s; }
+.card.is-success .auth{ opacity:0; transform: scale(.94) translateY(-8px); filter: blur(4px); visibility:hidden; pointer-events:none; transition-delay: 0s, 0s, 0s, .45s; }
+.success{
+  display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px;
+  align-self:center;
+  opacity:0; visibility:hidden; transform: translateY(16px) scale(.96);
+  transition: opacity .6s var(--ease-out) .25s, transform .6s var(--ease-spring) .25s, visibility 0s .25s;
+}
+.card.is-success .success{ opacity:1; visibility:visible; transform:none; }
+.success-title{
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.5rem, 6vw, 1.95rem);
+  line-height: 1.15;
+  color: var(--deep);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.btn{
+  appearance:none; border:0; cursor:pointer;
+  font-family: inherit; font-weight: 700; font-size: 1.02rem;
+  letter-spacing: .01em;
+  color: var(--white);
+  background: linear-gradient(135deg, #EE9AB9 0%, #E98DB1 45%, #E07FA6 100%);
+  padding: 15px 22px;
+  border-radius: 999px;
+  box-shadow: 0 12px 22px -10px rgba(224,127,166,.85), 0 1px 0 rgba(255,255,255,.5) inset;
+  transition: transform .25s var(--ease-spring), box-shadow .25s, filter .25s;
+  width: 100%;
+  display: inline-flex; align-items:center; justify-content:center; gap: 8px;
+  text-decoration: none;
+  min-height: 52px;
+}
+.btn:hover{ transform: translateY(-2px); box-shadow: 0 18px 28px -12px rgba(224,127,166,.9), 0 1px 0 rgba(255,255,255,.5) inset; }
+.btn:active{ transform: translateY(1px) scale(.985); }
+.btn:focus-visible{ outline: 3px solid rgba(166,78,117,.55); outline-offset: 3px; }
+.field{
+  position: relative;
+  display: flex; align-items:center;
+  background: #FFF6FA;
+  border: 2px solid #F7D3E2;
+  border-radius: 18px;
+  transition: border-color .3s, box-shadow .3s, background .3s, transform .3s;
+}
+.field:focus-within{
+  border-color: var(--accent);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 5px rgba(233,141,177,.16), 0 10px 24px -16px rgba(233,141,177,.9);
+}
+.field input{
+  flex:1; min-width:0;
+  border:0; background:transparent; outline:none;
+  font-family: inherit; font-size: 1.02rem; font-weight: 600;
+  color: var(--deep);
+  padding: 16px 6px 16px 18px;
+  letter-spacing: .02em;
+  min-height: 54px;
+}
+.field input::placeholder{ color: #D69FBB; font-weight:500; letter-spacing:0; }
+.toggle{
+  border:0; background:transparent; cursor:pointer;
+  width:48px; height:48px; border-radius: 14px;
+  display:grid; place-items:center;
+  color: var(--deep);
+  opacity:.7; transition: opacity .2s, background .2s, transform .2s;
+  margin-right: 4px;
+  flex: 0 0 auto;
+}
+.toggle:hover{ opacity:1; background: rgba(249,214,227,.7); }
+.toggle:active{ transform: scale(.92); }
+.field-label{
+  font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform: uppercase;
+  color: #B96A90;
+  margin: 0 0 8px 4px;
+}
+.feedback{
+  min-height: 22px;
+  margin: 8px 4px 2px;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--deep);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .3s, transform .3s;
+}
+.feedback.is-visible{ opacity:1; transform:none; }
+.feedback.show{ animation: feedback-in .45s var(--ease-out) both; opacity:1; }
+@keyframes feedback-in { from{opacity:0; transform: translateY(-8px) } to{opacity:1;transform:none} }
+@keyframes shake-1 { 10%,90%{transform:translateX(-3px)} 20%,80%{transform:translateX(5px)} 30%,50%,70%{transform:translateX(-7px)} 40%,60%{transform:translateX(7px)} }
+.hint{ margin: 2px 4px 0; }
+.hint-toggle{
+  background: none; border:0; padding: 6px 2px; cursor:pointer;
+  font-family: inherit; font-size: .86rem; font-weight: 700;
+  color: #C1739A;
+  display:inline-flex; align-items:center; gap:6px;
+  border-radius: 8px;
+  transition: color .2s, opacity .2s;
+}
+.hint-toggle:hover{ color: var(--deep); }
+.hint-toggle:focus-visible{ outline: 2px solid rgba(166,78,117,.5); outline-offset: 2px; }
+.hint-toggle .chev{ transition: transform .3s var(--ease-out); }
+.hint.is-open .hint-toggle .chev{ transform: rotate(180deg); }
+.hint-text{
+  margin: 0; padding-left: 2px;
+  font-size: .88rem; font-weight: 600; font-style: italic;
+  color: #B96A90;
+  max-height: 0; opacity: 0; overflow: hidden;
+  transition: max-height .35s var(--ease-out), opacity .3s, margin .3s, transform .35s;
+  transform: translateY(-3px);
+}
+.hint.is-open .hint-text{ max-height: 80px; opacity: 1; margin-top: 2px; transform:none; }
+.top-label{
+  display:inline-block;
+  align-self: flex-start;
+  margin: 0 0 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #FCE8F0;
+  border: 1px dashed #F2BFD5;
+  color: #C1739A;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  transform: rotate(-2deg);
+  animation: rise .7s var(--ease-out) .1s both;
+}
+@keyframes rise { from { opacity:0; translate: 0 14px; } to { opacity:1; translate: 0 0; } }
+@keyframes card-in { from{ opacity:0; translate: 0 26px; scale: .965; } to{ opacity:1; translate:0 0; scale:1; } }
+.title{
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 10.5vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -.015em;
+  color: var(--deep);
+  margin: 0 0 6px;
+  font-optical-sizing: auto;
+}
+.subtitle{
+  margin: 0 0 22px;
+  font-size: .98rem;
+  font-weight: 500;
+  color: #B96A90;
+  line-height: 1.5;
+}
+.footer{
+  text-align:center;
+  font-size: .8rem;
+  font-weight: 600;
+  color: rgba(166,78,117,.72);
+  padding: 14px 0 6px;
+  animation: rise .8s var(--ease-out) 1.1s both;
+  position: relative; z-index: 3;
+}
+.microcopy{
+  position: absolute;
+  right: max(4%, 14px);   /* hmm */
+  ...
+}
+.microcopy{
+  position: absolute;
+  left: max(3vw, 10px);
+  bottom: 14%;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #A64E75; /* deep */
+  opacity: .9;
+  transform: rotate(-6deg);
+  white-space: nowrap;
+  z-index: 3;
+  pointer-events: none;
+  animation: drift 6s ease-in-out infinite;
+}
+@media (max-width: 720px){
+  .microcopy{
+    left: auto; right: 8px; bottom: auto; top: 4px;
+    font-size: .82rem;
+    transform: rotate(3deg);
+  }
+}
+(function () {
+  "use strict";
+
+  const CORRECT_PASSWORD = "naykisya";
+  const WRONG_MESSAGES = [
+    "oopsie, that’s not it.",
+    "nope, not this time.",
+    "at this point, just ask me TwT"
+  ];
+
+  const form = document.getElementById("authForm");
+  const card = document.getElementById("card");
+  const input = document.getElementById("password");
+  const toggle = document.getElementById("togglePassword");
+  const field = document.getElementById("field");
+  const feedback = document.getElementById("feedback");
+  const hint = document.getElementById("hint");
+  const hintToggle = document.getElementById("hintToggle");
+  const hintText = document.getElementById("hintText");
+  const successTitle = document.getElementById("successTitle");
+  const burstLayer = document.getElementById("burstLayer");
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let attempts = 0;
+  let solved = false;
+  ...
+})();
+function restartAnimation(el, className) {
+  el.classList.remove(className);
+  void el.offsetWidth;
+  el.classList.add(className);
+}
+feedback.dataset.attempt = String(Math.min(index + 1, 3));
+feedback.textContent = WRONG_MESSAGES[Math.min(index, 2)];
+restartAnimation(feedback, "is-shown");
+function handleWrong() {
+  showFeedback(attempts);
+  attempts++;
+  restartAnimation(field, "is-wrong");
+  setTimeout(() => field.classList.remove("is-wrong"), 900);
+  if (!reduceMotion.matches) puffSparkles();
+  input.select();
+}
+function handleSuccess() {
+  solved = true;
+  card.classList.add("is-success");
+  form.setAttribute("aria-hidden", "true");
+  // move focus
+  setTimeout(() => { successTitle.focus(); }, 500);
+  if (!reduceMotion.matches) burst();
+}
+setTimeout(() => { form.inert = true; }, 600);
+function burst() {
+  const rect = card.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const count = 22;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("span");
+    s.className = "spark-particle";
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+    const dist = 110 + Math.random() * 170;
+    s.style.left = cx + "px";
+    s.style.top = cy + "px";
+    s.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+    s.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+    s.style.setProperty("--sz", 6 + Math.random() * 8 + "px");
+    s.style.setProperty("--rot", Math.random() * 360 + "deg");
+    s.style.setProperty("--delay", Math.random() * 0.15 + "s");
+    burstLayer.appendChild(s);
+    setTimeout(() => s.remove(), 2000);
+  }
+}
+function burst() {
+  const rect = card.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const count = 22;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("span");
+    s.className = "spark-particle";
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+    const dist = 110 + Math.random() * 170;
+    s.style.left = cx + "px";
+    s.style.top = cy + "px";
+    s.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+    s.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+    s.style.setProperty("--sz", 6 + Math.random() * 8 + "px");
+    s.style.setProperty("--rot", Math.random() * 360 + "deg");
+    s.style.setProperty("--delay", Math.random() * 0.15 + "s");
+    burstLayer.appendChild(s);
+    setTimeout(() => s.remove(), 2000);
+  }
+}
+#burstLayer{ position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.spark-particle{
+  position: absolute;
+  width: var(--sz); height: var(--sz);
+  margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);
+  background: #fff;
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  animation: particle 1.5s var(--ease-out) var(--delay) forwards;
+  opacity: 0;
+}
+@keyframes particle{
+  0%{ opacity:0; transform: translate3d(0,0,0) scale(.4) rotate(0deg); }
+  15%{ opacity:1; }
+  100%{ opacity:0; transform: translate3d(var(--tx), var(--ty), 0) scale(1) rotate(var(--rot)); }
+}
+function puffSparkles(){
+  const rect = field.getBoundingClientRect();
+  for (let i=0;i<5;i++){ ... around the field, small, pink ... }
+}
+const fine = window.matchMedia("(pointer: fine)");
+if (fine.matches) {
+  let raf = null, tx = 0, ty = 0;
+  window.addEventListener("mousemove", (e) => {
+    if (reduceMotion.matches) return;
+    tx = (e.clientX / window.innerWidth - 0.5) * 2;
+    ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = null;
+      document.documentElement.style.setProperty("--mx", tx.toFixed(3));
+      document.documentElement.style.setProperty("--my", ty.toFixed(3));
+    });
+  }, { passive: true });
+}
+.floaties{ position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.qmark{
+  position: absolute;
+  left: var(--x); top: var(--y);
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: var(--s);
+  color: #fff;
+  opacity: .55;
+  transform: translate3d(calc(var(--mx) * var(--p) * 14px), calc(var(--my) * var(--p) * 14px), 0) rotate(var(--r));
+  animation: bob 7s ease-in-out infinite;
+  animation-delay: var(--d);
+  will-change: translate, transform;
+  transition: transform .4s ease-out;  /* smooth the parallax */
+}
+@keyframes bob { 0%,100%{ translate: 0 0; } 50%{ translate: 0 -14px; } }
+.sparkle{
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--s); height: var(--s);
+  background: #fff;
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  opacity: 0;
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  transform: translate3d(calc(var(--mx) * var(--p,1) * 10px), calc(var(--my) * var(--p,1) * 10px), 0);
+}
+@keyframes twinkle{
+  0%,100%{ opacity: 0; scale: .5; }
+  50%{ opacity: .95; scale: 1; }
+}
+.bg-lines{ position:absolute; inset:0; width:100%; height:100%; opacity:.5; }
+.line{ fill:none; stroke: rgba(255,255,255,.55); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 8 14; animation: dash 26s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -440; } }
+.bg-aurora{ position:absolute; border-radius:50%; filter: blur(70px); opacity:.75; }
+.bg-aurora--a{ width: 60vmax; height:60vmax; left:-18vmax; top:-20vmax; background: radial-gradient(circle, #FCE8F0, transparent 65%); animation: driftA 22s ease-in-out infinite; }
+.bg-aurora--b{ width: 55vmax; height:55vmax; right:-16vmax; bottom:-18vmax; background: radial-gradient(circle, #F9D6E3, transparent 65%); animation: driftB 26s ease-in-out infinite; }
+.bg-aurora--a{
+  background: radial-gradient(circle at center, rgba(252,232,240,.95) 0%, rgba(252,232,240,0) 62%);
+  animation: driftA 24s ease-in-out infinite;
+}
+.bg-dots{
+  position:absolute; inset:0;
+  background-image: radial-gradient(rgba(255,255,255,.6) 1.5px, transparent 1.6px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 0%, #000 55%, #000 100%);
+  mask-image: ...
+}
+mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.35) 45%, transparent 78%);
+.bg{ position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.floaties{ position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.page{ position: relative; z-index: 2; }
+<div class="floaties" aria-hidden="true">
+  <span class="qmark" style="--x:6%;--y:14%;--s:2.8rem;--r:-14deg;--d:-1.2s;--p:1.6">?</span>
+  <span class="qmark" style="--x:88%;--y:20%;--s:3.4rem;--r:12deg;--d:-3.4s;--p:1.1">?</span>
+  <span class="qmark" style="--x:11%;--y:74%;--s:2.1rem;--r:9deg;--d:-2.1s;--p:1.9">?</span>
+  <span class="qmark" style="--x:84%;--y:76%;--s:2.5rem;--r:-20deg;--d:-4.6s;--p:1.3">?</span>
+  <span class="qmark" style="--x:22%;--y:44%;--s:1.5rem;--r:18deg;--d:-5.2s;--p:2.2">?</span>
+  <span class="qmark" style="--x:72%;--y:50%;--s:1.7rem;--r:-8deg;--d:-0.6s;--p:1.8">?</span>
+
+  <span class="sparkle" style="--x:18%;--y:26%;--s:10px;--d:-1s;--dur:5s;--p:1.4"></span>
+  ...
+</div>
+<p class="microcopy">
+  <span>this way, pretty.</span>
+  <svg class="microcopy-arrow" viewBox="0 0 48 40" aria-hidden="true">
+    <path d="M44 6 C 28 10, 12 16, 6 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="70" stroke-dashoffset="0"/>
+    <path d="M4 22 L6 33 L16 30" ... />
+  </svg>
+</p>
+.feedback[data-attempt="1"].is-shown { animation: fb1 .45s var(--ease-out) both; }
+.feedback[data-attempt="2"].is-shown { animation: fb2 .45s var(--ease-out) both; }
+.feedback[data-attempt="3"].is-shown { animation: fb3 .5s var(--ease-out) both; }
+@keyframes fb1 { from{opacity:0; translate: 0 -7px;} to{opacity:1; translate:0 0;} }
+@keyframes fb2 { from{opacity:0; translate: 0 7px; scale:.94;} to{opacity:1; translate:0 0; scale:1;} }
+@keyframes fb3 { from{opacity:0; translate:0 -5px; rotate: -1.5deg; scale:.96;} to{opacity:1; translate:0 0; rotate:0deg; scale:1;} }
+<button type="button" class="toggle" id="togglePassword" aria-label="show password" aria-pressed="false" aria-controls="password">
+  <svg class="icon icon-eye" viewBox="0 0 24 24" ...>
+    <path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12 17.9 18.5 12 18.5 2.5 12 2.5 12Z"/>
+    <circle cx="12" cy="12" r="3.2"/>
+  </svg>
+  <svg class="icon icon-eye-off" viewBox="0 0 24 24" ...>
+    <path d="M4 4 20 20"/>
+    <path d="M9.9 5.8A10.6 10.6 0 0 1 12 5.5c5.9 0 9.5 6.5 9.5 6.5a17.4 17.4 0 0 1-3.6 4.2"/>
+    <path d="M6.4 7.3A17.2 17.2 0 0 0 2.5 12S6.1 18.5 12 18.5a10.3 10.3 0 0 0 4.4-.95"/>
+    <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+  </svg>
+</button>
+.icon-eye-off{ display:none; }
+.toggle[aria-pressed="true"] .icon-eye{ display:none; }
+.toggle[aria-pressed="true"] .icon-eye-off{ display:block; }
+<button class="btn btn--submit" type="submit" id="submitBtn">
+  <span>let’s gooo</span>
+  <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 19 12l-6.5 5.5"/></svg>
+</button>
+@keyframes card-pop {
+  0% { scale: 1; }
+  35% { scale: 1.035; }
+  100% { scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+}
+<div class="success" id="success">
+  <div class="success-sparkles" aria-hidden="true"><span></span><span></span><span></span></div>
+  <h2 class="success-title" id="successTitle" tabindex="-1">THERE SHE IS!!! YOU MADE ITTT!</h2>
+  <p class="success-sub">come on, i’ve got something to show you.</p>
+  <a class="btn btn--continue" href="page-2.html">
+    <span>show me!</span>
+    <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 19 12l-6.5 5.5"/></svg>
+  </a>
+</div>
+/* ============================================================
+   tokens
+   ============================================================ */
+:root{
+  --pink:        #F4B3CC;
+  --pink-soft:   #F9D6E3;
+  --pink-pale:   #FCE8F0;
+  --white:       #FFFAFC;
+  --accent:      #E98DB1;
+  --accent-deep: #E07FA6;
+  --deep:        #A64E75;
+  --deep-soft:   #B96A90;
+  --deep-ink:    #8E3F63;
+
+  --mx: 0;
+  --my: 0;
+
+  --ease-out:    cubic-bezier(.22,.68,0,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+
+  --card-shadow:
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 34px 64px -32px rgba(166,78,117,.55),
+    0 10px 26px -16px rgba(166,78,117,.4);
+}@media (max-width: 640px) {
+  .qmark { opacity: .45; }
+  .qmark:nth-child(5), .qmark:nth-child(6) { display: none; }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4B3CC" />
+  <title>who are you?</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- ============================================================
+       background decoration
+       ============================================================ -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-aurora bg-aurora--a"></div>
+    <div class="bg-aurora bg-aurora--b"></div>
+    <div class="bg-dots"></div>
+
+    <svg class="bg-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <path class="line line--1"
+        d="M-60 240 C 260 120, 430 400, 760 310 S 1240 130, 1520 280" />
+      <path class="line line--2"
+        d="M-60 700 C 250 790, 470 560, 790 665 S 1250 830, 1520 690" />
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       floating decorative marks
+       ============================================================ -->
+  <div class="floaties" aria-hidden="true">
+    <span class="qmark" style="--x:5%;--y:13%;--s:2.9rem;--r:-14deg;--d:-1.2s;--p:1.6">?</span>
+    <span class="qmark" style="--x:89%;--y:19%;--s:3.5rem;--r:12deg;--d:-3.4s;--p:1.1">?</span>
+    <span class="qmark" style="--x:10%;--y:75%;--s:2.2rem;--r:9deg;--d:-2.1s;--p:1.9">?</span>
+    <span class="qmark" style="--x:85%;--y:77%;--s:2.6rem;--r:-20deg;--d:-4.6s;--p:1.3">?</span>
+    <span class="qmark" style="--x:20%;--y:44%;--s:1.5rem;--r:18deg;--d:-5.2s;--p:2.2">?</span>
+    <span class="qmark" style="--x:74%;--y:52%;--s:1.7rem;--r:-8deg;--d:-0.6s;--p:1.8">?</span>
+
+    <span class="sparkle" style="--x:16%;--y:28%;--s:11px;--d:-1s;--dur:5s;--p:1.4"></span>
+    <span class="sparkle" style="--x:78%;--y:33%;--s:8px;--d:-2.6s;--dur:6.2s;--p:2.1"></span>
+    <span class="sparkle" style="--x:30%;--y:82%;--s:9px;--d:-0.4s;--dur:5.6s;--p:1.7"></span>
+    <span class="sparkle" style="--x:68%;--y:86%;--s:12px;--d:-3.8s;--dur:7s;--p:1.2"></span>
+    <span class="sparkle" style="--x:44%;--y:8%;--s:7px;--d:-2s;--dur:4.6s;--p:2.4"></span>
+    <span class="sparkle" style="--x:92%;--y:58%;--s:7px;--d:-5s;--dur:6.6s;--p:1.5"></span>
+  </div>
+
+  <!-- ============================================================
+       page
+       ============================================================ -->
+  <div class="page">
+    <main class="main">
+
+      <p class="microcopy" id="microcopy">
+        <span class="microcopy-text">this way, pretty.</span>
+        <svg class="microcopy-arrow" viewBox="0 0 46 42" aria-hidden="true">
+          <path class="arrow-path" d="M3 38 C 13 36, 27 27, 37 8" />
+          <path class="arrow-head" d="M27 10 L38 5 L38 17" />
+        </svg>
+      </p>
+
+      <section class="card" id="card">
+        <div class="card-inner">
+
+          <!-- ---------- password state ---------- -->
+          <form class="auth" id="authForm" novalidate autocomplete="off">
+            <p class="top-label">psst. over here!</p>
+
+            <h1 class="title">who are you?</h1>
+
+            <svg class="squiggle" viewBox="0 0 220 14" aria-hidden="true">
+              <path d="M3 9 C 45 1, 72 13, 112 7 S 182 1, 217 9" />
+            </svg>
+
+            <p class="subtitle">let’s see if you know your way around here.</p>
+
+            <label class="field-label" for="password">password, please!</label>
+
+            <div class="field" id="field">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                class="field-input"
+                placeholder="go on, take a guess"
+                autocomplete="off"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
+                aria-describedby="feedback" />
+
+              <button
+                type="button"
+                class="toggle"
+                id="togglePassword"
+                aria-label="show password"
+                aria-pressed="false"
+                aria-controls="password">
+                <svg class="icon icon-eye" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2.6 12S6.2 5.6 12 5.6 21.4 12 21.4 12 17.8 18.4 12 18.4 2.6 12 2.6 12Z" />
+                  <circle cx="12" cy="12" r="3.1" />
+                </svg>
+                <svg class="icon icon-eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4.2 4.2 19.8 19.8" />
+                  <path d="M9.9 5.9A10.4 10.4 0 0 1 12 5.6c5.8 0 9.4 6.4 9.4 6.4a17.6 17.6 0 0 1-3.6 4.2" />
+                  <path d="M6.5 7.4A17.3 17.3 0 0 0 2.6 12S6.2 18.4 12 18.4a10.2 10.2 0 0 0 4.3-.9" />
+                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="hint" id="hint">
+              <button type="button" class="hint-toggle" id="hintToggle"
+                      aria-expanded="false" aria-controls="hintText">
+                need a clue?
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9.5 12 15.5 18 9.5" />
+                </svg>
+              </button>
+              <p class="hint-text" id="hintText">someone i happen to adore.</p>
+            </div>
+
+            <p class="feedback" id="feedback" role="status" aria-live="polite" data-attempt="0"></p>
+
+            <button class="btn btn--submit" type="submit" id="submitBtn">
+              <span>let’s gooo</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h13M12.5 6.5 19 12l-6.5 5.5" />
+              </svg>
+            </button>
+          </form>
+
+          <!-- ---------- success state ---------- -->
+          <div class="success" id="success">
+            <div class="success-sparkles" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+
+            <h2 class="success-title" id="successTitle" tabindex="-1">
+              THERE SHE IS!!! YOU MADE ITTT!
+            </h2>
+
+            <p class="success-sub">come on, i’ve got something to show you.</p>
+
+            <a class="btn btn--continue" id="continueBtn" href="page-2.html">
+              <span>show me!</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h13M12.5 6.5 19 12l-6.5 5.5" />
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">be nice. i tried :p</footer>
+  </div>
+
+  <!-- particle layer for bursts -->
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
